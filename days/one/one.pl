@@ -7,22 +7,15 @@ main :-
   writeln("hello world"),
   read_lines("./days/one/input.txt", number_string, Lines),
   count_numbers(Lines, Counted),
-  part_1(Counted, PT1),
-  part_2(Counted, PT2),
-  writeln(PT1),
-  writeln(PT2).
-
-part_1(Counted, Out) :- 
-  sort(2, @>=, Counted, Sorted),
-  length(FThree, 3),
-  append(FThree, _, Sorted),
-  foldl([X-_, CA, A] >> (A is CA * X), FThree, 1, Out).
-
-part_2(Counted, Out) :-
   sort(2, @=<, Counted, Sorted),
   length(FThree, 3),
+  length(LThree, 3),
   append(FThree, _, Sorted),
-  foldl([X-_, CA, A] >> (A is CA * X), FThree, 1, Out).
+  append(_, LThree, Sorted),
+  foldl([X-_, CA, A] >> (A is CA * X), FThree, 1, AnswerPT1),
+  foldl([X-_, CA, A] >> (A is CA * X), LThree, 1, AnswerPT2),
+  writeln(AnswerPT1),
+  writeln(AnswerPT2).
 
 count_numbers(Numbers, CountedList) :-
   empty_assoc(D),
