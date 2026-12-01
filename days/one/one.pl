@@ -7,7 +7,7 @@ main :-
   writeln("hello world"),
   read_lines("./days/one/input.txt", number_string, Lines),
   count_numbers(Lines, Counted),
-  sort(2, @=<, Counted, Sorted),
+  sort(2, @>=, Counted, Sorted),
   length(FThree, 3),
   length(LThree, 3),
   append(FThree, _, Sorted),
