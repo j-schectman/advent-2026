@@ -1,7 +1,7 @@
 :- use_module(library(assoc)).
 :- use_module(library(apply)).
 :- use_module("../../utils/read_file").
-:- initialization(main, main).
+:- initialization(solve, main).
 
 main :- 
   writeln("hello world"),
@@ -17,8 +17,7 @@ main :-
   writeln(AnswerPT1),
   writeln(AnswerPT2).
 
-better :-
-  writeln("hello world"),
+solve :-
   read_lines("./days/one/input.txt", number_string, Lines),
   findall(X-C, aggregate(count, member(X, Lines), C), Counted),
   sort(2, @>=, Counted, Sorted),

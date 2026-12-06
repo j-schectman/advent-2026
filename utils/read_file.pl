@@ -10,7 +10,7 @@ map_lines(In, Goal, Lines) :-
     read_line_to_string(In, Line),
     (   Line == end_of_file
     ->  Lines = []
-    ;   call(Goal, OutLine, Line),
-        Lines = [OutLine|Rest],
+    ;   call(Goal, Line, Outline),
+        Lines = [Outline|Rest],
         map_lines(In, Goal, Rest)
     ).
