@@ -1,10 +1,10 @@
 :- initialization(main, main).
 
+start(_, O):- O = 0.
 append_num(N, I, O):- O is I*10+N.
 times(N, I, O):- O is N*I.
 divide(N, I, O):- 
-  I == 0 -> O is 0; O is I//N,
-  writeln(O).
+  I == 0 -> O is 0; O is I//N.
 from_to(From, To, I, O):- 
   number_string(I, Str),
   %split on the from
@@ -39,30 +39,29 @@ button(times(9)).
 button(divide(2)).
 button(append_num(6)).
 
-
-main :- solve(button).
+main :- solve2(button).
 
 solve(Fact):-
-  findall(O, distinct(O,(
-    call(Fact, X), 
-    call(X, 0, O)
-  )), T1),
-  findall(O, distinct(O,(
-    call(Fact, X), 
-    call(Fact, Y), 
-    call(X, 0, O1),
-    call(Y, O1, O)
-  )), T2),
-  findall(O, distinct(O,(
-    call(Fact, X), 
-    call(Fact, Y), 
-    call(Fact, Z), 
-    call(X, 0, O1),
-    call(Y, O1, O2),
-    call(Z, O2, O)
-  )), T3),
-  append([T1, T2, T3], OneList),
-  aggregate_all(sum(X), distinct(X, member(X, OneList)), Result),
-
+  aggregate_all(sum(O), distinct(O,(
+    between(1, 3, N),
+    % create an empty list with up to 3 elements
+    length(L, N),
+    % fill the list with button facts
+    maplist(Fact, L),
+    foldl([X, Acc, NextAcc] >> call(X, Acc, NextAcc), L, 0, O)
+  )), Result),
   writeln(Result).
 
+:- table reach/2.
+reach(_, 0).
+reach(Fact, N):-
+  reach(Fact, M),
+  call(Fact, Press),
+  call(Press, M, N),
+  N >= 0,
+  N =< 9999.
+
+solve2(Fact):-
+   aggregate_all(sum(N), distinct(N,reach(Fact, N)), Results),
+   writeln("Done"),
+   writeln(Results).
